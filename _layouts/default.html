@@ -18,12 +18,8 @@ layout: compress
 
     {{ content }}
 
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
+    {% comment %} Visible page footer (follow links, credits, sitemap) removed on purpose. {% endcomment %}
+    {% include footer/custom.html %}
 
     {% include scripts.html %}
 
