@@ -550,8 +550,6 @@ $wd-container: 1140px;
 
   > li {
     margin: 0 0 1.15em;
-    padding-left: 1em;
-    border-left: 2px solid var(--wd-border);
     line-height: 1.6;
   }
 
@@ -572,7 +570,6 @@ $wd-container: 1140px;
   position: relative;
   min-height: 3.4em;
   padding-left: 5.2em;
-  border-left: none;
 }
 
 .entry-logo {
@@ -587,8 +584,6 @@ $wd-container: 1140px;
 
 .entries--compact > li {
   margin-bottom: 0.55em;
-  padding-left: 0;
-  border-left: none;
 }
 
 // First line of an entry: title on the left, date pushed to the right.
