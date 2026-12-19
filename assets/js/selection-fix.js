@@ -33,12 +33,20 @@
   var region = null;
   var lastX = 0;
   var lastY = 0;
+  var startX = 0;
+  var startY = 0;
+  var moved = false;     // the mouse actually dragged (not just a click)
 
   // Move the selection's moving end back into `region`, using the last mouse
   // position pushed inside the region's box.
   function keepInRegion() {
+    // Only fix selections made by this drag: a plain click (e.g. on a header
+    // link while some text elsewhere is still selected) must not touch the
+    // existing selection.
+    if (!moved) return;
     var sel = window.getSelection();
     if (!sel || !sel.rangeCount || !sel.anchorNode) return;
+    if (regionOf(sel.anchorNode) !== region) return;   // selection started elsewhere
     if (regionOf(sel.focusNode) === region) return;
 
     var box = region.getBoundingClientRect();
@@ -53,14 +61,16 @@
     if (e.button !== 0) return;
     region = regionOf(e.target);
     dragging = !!region;
-    lastX = e.clientX;
-    lastY = e.clientY;
+    moved = false;
+    lastX = startX = e.clientX;
+    lastY = startY = e.clientY;
   });
 
   document.addEventListener('mousemove', function (e) {
     if (!dragging) return;
     lastX = e.clientX;
     lastY = e.clientY;
+    if (Math.abs(lastX - startX) + Math.abs(lastY - startY) > 4) moved = true;
   });
 
   document.addEventListener('mouseup', function () {
