@@ -1,33 +1,23 @@
-# The following is the order of the links in the header of the website.
-#
-# Changing the order here will adjust the order and you can also add additional
-# links. Removing a link prevents it from showing in the header, but does not
-# prevent it from being included in the site.
-#
-# NOTE that only one of the CV options should be selected, the first is for the
-#      Markdown formatted page while the second is generated using JSON.
+# Links shown in the header, after the site title.
+# Each url points to a section heading on the homepage ("/#<heading id>").
+# Heading ids are generated from the "## ..." titles in _pages/about.md:
+# lowercase, spaces become "-" (e.g. "## Honors and Awards" -> "#honors-and-awards").
 
 main:
+  - title: "About"
+    url: /#about-me                # the page title on the homepage
+
+  - title: "News"
+    url: /#news
+
   - title: "Publications"
-    url: /publications/
+    url: /#publications
 
-  - title: "Talks"
-    url: /talks/    
+  - title: "Education"
+    url: /#education
 
-  - title: "Teaching"
-    url: /teaching/    
-    
-  - title: "Portfolio"
-    url: /portfolio/
-        
-  - title: "Blog Posts"
-    url: /year-archive/
-    
-  - title: "CV"
-    url: /cv/
-    
-  # - title: "CV"
-  #   url: /cv-json/
-    
-  - title: "Guide"
-    url: /markdown/
+  - title: "Experience"
+    url: /#research-experience     # stays highlighted through Industry Experience
+
+  - title: "Honors"
+    url: /#competitions            # stays highlighted through Academic Service and Honors and Awards

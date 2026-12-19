@@ -1,0 +1,633 @@
+/* ==========================================================================
+   SITE-SPECIFIC STYLES (homepage design)
+   Colors are defined once here as tokens, for light and dark mode.
+   ========================================================================== */
+
+:root {
+  --wd-bg: #fbfaf7;
+  --wd-surface: #f3f0e8;          // co-first publication background, tags
+  --wd-text: #1f2328;
+  --wd-muted: #5c636d;
+  --wd-faint: #8b919a;
+  --wd-accent: #1d4e89;           // links, venue badges, active nav
+  --wd-accent-hover: #12345e;
+  --wd-accent-soft: #e6edf6;
+  --wd-highlight: #a1262b;        // Oral, 1st Place
+  --wd-highlight-soft: #f7e6e4;
+  --wd-border: #e4e0d6;
+  --wd-on-accent: #ffffff;
+
+  --global-bg-color: var(--wd-bg);
+  --global-footer-bg-color: var(--wd-bg);
+  --global-text-color: var(--wd-text);
+  --global-text-color-light: var(--wd-muted);
+  --global-link-color: var(--wd-accent);
+  --global-link-color-hover: var(--wd-accent-hover);
+  --global-link-color-visited: var(--wd-accent);
+  --global-border-color: var(--wd-border);
+  --global-dark-border-color: var(--wd-border);
+  --global-masthead-link-color: var(--wd-muted);
+  --global-masthead-link-color-hover: var(--wd-text);
+  --global-base-color: var(--wd-accent);
+}
+
+html[data-theme="dark"] {
+  --wd-bg: #15171a;
+  --wd-surface: #1e2125;
+  --wd-text: #e7e6e3;
+  --wd-muted: #a3a9b1;
+  --wd-faint: #7d838c;
+  --wd-accent: #8ab4e8;
+  --wd-accent-hover: #b3cff2;
+  --wd-accent-soft: #1f2a38;
+  --wd-highlight: #f0938a;
+  --wd-highlight-soft: #3a2220;
+  --wd-border: #2d3136;
+  --wd-on-accent: #10161e;
+
+  --global-bg-color: var(--wd-bg);
+  --global-footer-bg-color: var(--wd-bg);
+  --global-text-color: var(--wd-text);
+  --global-text-color-light: var(--wd-muted);
+  --global-link-color: var(--wd-accent);
+  --global-link-color-hover: var(--wd-accent-hover);
+  --global-link-color-visited: var(--wd-accent);
+  --global-border-color: var(--wd-border);
+  --global-dark-border-color: var(--wd-border);
+  --global-masthead-link-color: var(--wd-muted);
+  --global-masthead-link-color-hover: var(--wd-text);
+  --global-base-color: var(--wd-accent);
+}
+
+/* ---------- Base ---------- */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+
+  @include breakpoint($medium) {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background-color: var(--wd-bg);
+  color: var(--wd-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-underline-offset: 3px; }
+
+// Text selection: the theme uses white-on-black, which reads as harsh black
+// blocks on the cream background. Use a soft accent tint and keep the text color.
+::selection      { background: rgba(29, 78, 137, 0.16); color: inherit; }
+::-moz-selection { background: rgba(29, 78, 137, 0.16); color: inherit; }
+html[data-theme="dark"] ::selection      { background: rgba(138, 180, 232, 0.28); color: inherit; }
+html[data-theme="dark"] ::-moz-selection { background: rgba(138, 180, 232, 0.28); color: inherit; }
+
+// The theme outlines every focused link in orange, including after a mouse
+// click. Show a focus ring only for keyboard navigation, in the accent color.
+a:focus,
+button:focus { outline: none; }
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--wd-accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Page container: narrower than the theme's $x-large (1280px) so that sidebar +
+   text column sit centered on wide screens instead of leaving a wide empty
+   strip on the right. Header and footer use the same width to stay aligned. */
+$wd-container: 1140px;
+
+#main,
+.masthead__inner-wrap,
+.page__footer footer {
+  @include breakpoint($x-large) {
+    max-width: $wd-container;
+  }
+}
+
+/* Text selection near the gap between sidebar and text column.
+   - The theme floats the text column's wrappers, which makes Chrome map a point
+     in the gap to the end of the "About Me" title instead of the line next to it.
+   - The fixed sidebar's box is wider than its content, so a point a little
+     further left falls inside the sidebar and the selection jumps into it.
+   Unfloating the wrappers and shrinking the sidebar to its content fixes both:
+   dragging slightly past the start of a line now stops at that line. */
+.page .page__inner-wrap,
+.page .page__inner-wrap .page__content {
+  float: none;
+}
+
+@media screen and (min-width: $sidebar-screen-min-width) {
+  .sidebar { width: auto; }
+}
+
+/* Use the full width next to the sidebar instead of leaving an empty column */
+.page {
+  @include breakpoint($large) {
+    padding-right: 0;
+  }
+
+  .page__inner-wrap {
+    max-width: 860px;
+  }
+}
+
+.page__title {
+  font-family: $sans-serif;
+  font-weight: 700;
+  font-size: 1.85em;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.7em;
+}
+
+.page__content {
+  p, li { line-height: 1.7; }
+
+  h2 {
+    position: relative;
+    margin: 2.4em 0 1em;
+    padding-bottom: 0.45em;
+    font-family: $sans-serif;
+    font-size: 1.3em;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    border-bottom: 1px solid var(--wd-border);
+  }
+
+  strong { font-weight: 600; }
+}
+
+/* ---------- Header ---------- */
+
+.masthead {
+  background: var(--wd-bg);
+  background: color-mix(in srgb, var(--wd-bg) 86%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  backdrop-filter: saturate(180%) blur(10px);
+
+  &::after { background: var(--wd-border); }
+}
+
+.masthead__inner-wrap {
+  padding-top: 0.6em;
+  padding-bottom: 0.6em;
+}
+
+// Header layout (after tianxingchen.com / 10-oasis-01.github.io):
+// name on the left, aligned with the sidebar; a compact row of small, muted
+// links on the right, ending at the text column's right edge.
+// The name is taken out of the link row (absolute) and the nav reserves its
+// width with padding, so the theme's greedy-nav script (which measures the
+// link row against the nav width) still knows how much room the links have.
+.greedy-nav {
+  padding-left: 15em;           // room for the name + Chinese name on the left
+
+  .visible-links {
+    margin-left: auto;          // push the link row to the right
+  }
+
+  // When some links are folded into the overflow (hamburger) menu, keep the
+  // visible row clear of the button on the right
+  button:not(.hidden) ~ .visible-links {
+    margin-right: 3.2rem;
+  }
+}
+
+.masthead__menu-item {
+  background-color: transparent;
+  font-family: $sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+
+  a {
+    position: relative;
+    margin: 0 0.7rem;           // ~24px between links
+    color: var(--wd-muted);
+    transition: color 0.2s ease;
+  }
+
+  // Thin underline that slides in on hover and stays on the current section
+  a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.3rem;
+    height: 1.5px;
+    border-radius: 1px;
+    background: var(--wd-text);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  a:hover { color: var(--wd-text); }
+  a:hover::after { transform: scaleX(1); }
+}
+
+.masthead__menu-item.is-active a { color: var(--wd-text); }
+.masthead__menu-item.is-active a::after { transform: scaleX(1); }
+
+// Name ("wordmark")
+.masthead__menu-item--lg {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  padding-right: 0;
+  font-size: 0.95rem;
+
+  a {
+    margin-left: 0;
+    color: var(--wd-text);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+
+    &::after { display: none; }
+    &:hover { opacity: 0.7; }
+  }
+}
+
+// Chinese name after the English name, separated by a thin divider
+.wordmark-cn {
+  margin-left: 0.75em;
+  padding-left: 0.75em;
+  border-left: 1px solid var(--wd-border);
+  color: var(--wd-muted);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+// Theme toggle: separated from the links by a thin divider, flush right
+#theme-toggle {
+  padding-left: 0.7rem;
+  border-left: 1px solid var(--wd-border);
+
+  a {
+    margin-right: 0;
+    &::after { display: none; }
+  }
+}
+
+.greedy-nav .hidden-links { background: var(--wd-bg); border-color: var(--wd-border); }
+
+/* ---------- Sidebar ---------- */
+
+.author__avatar img {
+  @include breakpoint($large) {
+    max-width: 180px;
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.sidebar .author__name {
+  font-family: $sans-serif;
+  font-size: 1.15em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.author__bio {
+  font-family: $sans-serif;
+  color: var(--wd-muted);
+}
+
+.author__urls {
+  font-family: $sans-serif;
+
+  a { color: var(--wd-text); }
+  a:hover { color: var(--wd-accent); }
+  .fas, .fab, .far, .fa, .ai { color: var(--wd-accent); }
+}
+
+/* ---------- Footer: keep it in the page flow so it never covers content ---------- */
+
+.page__footer {
+  position: relative;
+  bottom: auto;
+  border-top-color: var(--wd-border);
+  font-family: $sans-serif;
+}
+
+/* ---------- About: contact row ---------- */
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75em 1.2em;
+  margin-top: 1.1em;
+  font-family: $sans-serif;
+  font-size: 0.85em;
+}
+
+.contact-email {
+  color: var(--wd-muted);
+
+  i { color: var(--wd-accent); margin-right: 0.3em; }
+}
+
+/* ---------- News ---------- */
+
+.news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    margin: 0.4em 0;
+    padding-left: 5.2rem;
+  }
+}
+
+// The date sits in the left gutter of each item, so wrapped lines stay aligned.
+.news-date {
+  float: left;
+  width: 5.2rem;
+  margin-left: -5.2rem;
+  color: var(--wd-accent);
+  font: 600 0.8em/2.125 $sans-serif;   // 0.8em x 2.125 = the item's 1.7 line height
+  font-variant-numeric: tabular-nums;
+}
+
+.pub-award {
+  color: var(--wd-highlight);
+  font-weight: 700;
+}
+
+/* ---------- Publications ---------- */
+
+.pub-note {
+  margin-top: -0.4em;
+  color: var(--wd-faint);
+  font: 0.78em/1.5 $sans-serif;
+}
+
+.home-pubs {
+  display: grid;
+  gap: 0.6em;
+  margin-bottom: 1em;
+}
+
+.home-pub {
+  display: grid;
+  grid-template-columns: minmax(13.5rem, 34%) minmax(0, 1fr);   // teaser ≈ 0.85× the text height, like Kuan Zhang's
+  align-items: center;
+  gap: 1.4em;
+  margin: 0 -1em;
+  padding: 0.95em 1em;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+
+  &:hover { background: var(--wd-surface); }
+
+  &--cofirst {
+    background: var(--wd-surface);
+    box-shadow: inset 3px 0 0 var(--wd-accent);
+  }
+}
+
+// Linked paper titles and teaser boxes: no default link underline
+.page__content .home-pub__title a,
+.page__content .home-pub__media a {
+  text-decoration: none;
+}
+.page__content .home-pub__title a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+// Left column: teaser image / GIF / video, or a placeholder until one is added
+.home-pub__media {
+  a { display: block; }
+
+  // Teasers: very faint border, no shadow.
+  // The card takes the figure's own aspect ratio, so the whole figure is shown
+  // edge to edge: never cropped, no white margin around it.
+  img,
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  // White-background figures: keep a white margin inside the card so the
+  // figure doesn't touch the edges and the rounded corners never clip it.
+  // Turn on per paper with `teaser_padded: true`.
+  &--padded img,
+  &--padded video {
+    padding: 1.5%;
+  }
+
+  // Placeholder (no teaser yet) keeps a 16:9 box
+  .home-pub__placeholder {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    border: 1px solid var(--wd-border);
+  }
+}
+
+.home-pub__placeholder {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1em;
+  background: linear-gradient(135deg, var(--wd-surface), var(--wd-accent-soft));
+  color: var(--wd-faint);
+  font: 600 0.85em/1.3 $sans-serif;
+  text-align: center;
+}
+
+.award-badge {
+  // Plain red bold text next to the venue / competition name, e.g. "ECCV 2026 Oral"
+  color: var(--wd-highlight);
+  font-style: normal;
+  font-weight: 700;
+}
+
+// In the publication venue line it follows the italic venue: "ECCV 2026 (Oral)"
+.home-pub__venue .award-badge { font-style: italic; }
+
+.home-pub__title {
+  color: var(--wd-text);
+  font: 600 1em/1.4 $sans-serif;
+  letter-spacing: -0.01em;
+
+  a { color: inherit; }
+  a:hover { color: var(--wd-accent); }
+}
+
+.home-pub__authors,
+.home-pub__venue,
+.home-pub__desc {
+  margin-top: 0.2em;
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+
+.home-pub__authors {
+  color: var(--wd-muted);
+
+  b {
+    color: var(--wd-text);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--wd-accent);
+    text-decoration-thickness: 1.5px;
+    // Sit below descenders (the "g" in "Dong") so the line is never cut around them
+    text-underline-offset: 0.32em;
+    text-decoration-skip-ink: none;
+  }
+}
+
+.home-pub__venue {
+  color: var(--wd-text);
+  font-style: italic;
+}
+
+.home-pub__desc { color: var(--wd-muted); }
+
+.page__content .home-pub__links {
+  // Text links separated by "|", e.g. "Paper | Project Page | Code"
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2em 0.5em;
+  margin-top: 0.3em;
+  font: 500 0.85em/1.5 $sans-serif;
+
+  a {
+    color: var(--wd-accent);
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  // Small icon before each link: arXiv / 🌐 / GitHub
+  i,
+  .link-emoji {
+    margin-right: 0.3em;
+  }
+  .ai { font-size: 1.05em; }
+  .ai-arxiv { color: #b31b1b; }                         // arXiv's brand red
+  html[data-theme="dark"] & .ai-arxiv { color: #e0605a; } // lighter red, readable on dark
+
+  a:not(:last-child)::after {
+    content: "|";
+    margin-left: 0.5em;
+    color: var(--wd-faint);
+    display: inline-block;      // keeps the separator itself from being underlined
+  }
+}
+
+@include breakpoint(max-width $small) {
+  .home-pub { grid-template-columns: 1fr; gap: 0.8em; margin: 0 -0.5em; padding: 0.85em 0.75em; }
+}
+
+/* ---------- Education / Experience / Service / Awards ---------- */
+
+.entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  > li {
+    margin: 0 0 1.15em;
+    padding-left: 1em;
+    border-left: 2px solid var(--wd-border);
+    line-height: 1.6;
+  }
+
+  // Lines under the title (degree, role, description) are a bit smaller than
+  // the title line; the title line is scaled back up to its normal size.
+  &:not(.entries--compact) > li { font-size: 0.92em; }
+  &:not(.entries--compact) .entry-head { font-size: calc(1em / 0.92); }
+
+  .entry-title > strong:first-child {
+    font-family: $sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+}
+
+// Entries with an institution logo on the left (full logo, no frame)
+.entries--logos > li {
+  position: relative;
+  min-height: 3.4em;
+  padding-left: 5.2em;
+  border-left: none;
+}
+
+.entry-logo {
+  position: absolute;
+  top: 0.1em;
+  left: 0;
+  width: 4.4em;
+  height: 3.3em;
+  object-fit: contain;
+  object-position: center;
+}
+
+.entries--compact > li {
+  margin-bottom: 0.55em;
+  padding-left: 0;
+  border-left: none;
+}
+
+// First line of an entry: title on the left, date pushed to the right.
+// The date comes after the title in the HTML so a left-to-right text
+// selection follows the visual order.
+.entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.entry-title { min-width: 0; }
+
+.entry-date {
+  flex: none;
+  color: var(--wd-muted);
+  font: 0.8em/2 $sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.entry-place {
+  margin-left: 0.4em;
+  color: var(--wd-faint);
+  font: 0.78em $sans-serif;
+}
+
+// Short inline note on the same line as an entry title (same size, muted color)
+.entry-note {
+  color: var(--wd-muted);
+}
+
+.entry-desc {
+  color: var(--wd-muted);
+  font-size: 0.96em;
+}
+
+@include breakpoint(max-width $small) {
+  .entry-head { flex-direction: column; gap: 0; }
+  .entry-date { line-height: 1.6; }
+}
