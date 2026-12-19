@@ -9,7 +9,7 @@ venue: 'European Conference on Computer Vision (ECCV)'
 venue_short: 'ECCV 2026'
 award: 'Oral'
 authors: 'Yuhao Zhang*, <b>Wanxi Dong*</b>, Yue Shi*, Yi Liang*, Jingnan Gao, Qiaochu Yang, Yaxing Lyu, Zhixuan Liang, Yibin Liu, Congsheng Xu, Xianda Guo, Wei Sui, Yaohui Jin, Xiaokang Yang, Yanyan Xu, Yao Mu'
-teaser: 'r3dp.jpg'                # teaser figure (Fig. 1) + row of the 4 real-world tasks (Fig. 5), from the project page
+teaser: 'r3dp.jpg'                # architecture (Fig. 2) + Put Apple Cabinet head-camera depth: RGB / VGGT / TFPNet (Fig. 4), from the project page
 teaser_padded: true              # white-background figure: add a white margin inside the card
 excerpt: 'A real-time 3D-aware manipulation policy that brings VGGT geometry into Diffusion Policy with a fast–slow design.'
 citation: 'Yuhao Zhang*, <b>Wanxi Dong*</b>, Yue Shi*, Yi Liang*, et al. (2026). &quot;R3DP: Real-Time 3D-Aware Policy for Embodied Manipulation.&quot; <i>European Conference on Computer Vision (ECCV)</i>, Oral.'
