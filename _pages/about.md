@@ -58,11 +58,13 @@ Previously, I was fortunate to work with Prof. Mingyu Ding at UNC Chapel Hill, P
     <div class="home-pub__authors">{{ pub.authors }}</div>
     <div class="home-pub__venue">{{ pub.venue_short }}{% if pub.award %} <span class="award-badge">({{ pub.award }})</span>{% endif %}</div>
     <div class="home-pub__desc">{{ pub.excerpt | markdownify | strip_html | strip }}</div>
-    {%- if pub.paperurl or pub.projecturl or pub.codeurl %}
+    {%- if pub.paperurl or pub.projecturl or pub.codeurl or pub.dataseturl or pub.modelurl %}
     <div class="home-pub__links">
       {%- if pub.paperurl %}<a href="{{ pub.paperurl }}">{% if pub.paperurl contains "arxiv.org" %}<i class="ai ai-arxiv" aria-hidden="true"></i>{% else %}<i class="fas fa-file-lines" aria-hidden="true"></i>{% endif %}Paper</a>{% endif %}
       {%- if pub.projecturl %}<a href="{{ pub.projecturl }}"><span class="link-emoji" aria-hidden="true">🌐</span>Project Page</a>{% endif %}
       {%- if pub.codeurl %}<a href="{{ pub.codeurl }}"><i class="fab fa-github" aria-hidden="true"></i>Code</a>{% endif %}
+      {%- if pub.modelurl %}<a href="{{ pub.modelurl }}"><img class="link-icon" src="{{ base_path }}/images/icons/huggingface.svg" alt="" aria-hidden="true">Models</a>{% endif %}
+      {%- if pub.dataseturl %}<a href="{{ pub.dataseturl }}"><img class="link-icon" src="{{ base_path }}/images/icons/huggingface.svg" alt="" aria-hidden="true">Dataset</a>{% endif %}
     </div>
     {%- endif %}
     </div>

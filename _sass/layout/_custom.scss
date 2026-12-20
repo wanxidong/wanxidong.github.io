@@ -520,12 +520,19 @@ $wd-container: 1140px;
     &:hover { text-decoration: underline; }
   }
 
-  // Small icon before each link: arXiv / 🌐 / GitHub
+  // Small icon before each link: arXiv / 🌐 / GitHub / Hugging Face
   i,
   .link-emoji {
     margin-right: 0.3em;
   }
   .ai { font-size: 1.05em; }
+  .link-icon {                 // image icons, e.g. the Hugging Face logo
+    display: inline-block;
+    width: auto;
+    height: 1.1em;
+    margin-right: 0.3em;
+    vertical-align: -0.17em;
+  }
   .ai-arxiv { color: #b31b1b; }                         // arXiv's brand red
   html[data-theme="dark"] & .ai-arxiv { color: #e0605a; } // lighter red, readable on dark
 

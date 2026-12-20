@@ -13,6 +13,8 @@ excerpt: 'Dense, frame-level progress rewards for robotic manipulation, learned 
 citation: 'Yu Fang*, <b>Wanxi Dong*</b>, Jiaqi Liu, Yue Yang, Mingxiao Huo, Yao Mu, Huaxiu Yao, Li Erran Li, Daniel Szafir, Mingyu Ding. (2026). &quot;DenseReward: Dense Reward Learning via Failure Synthesis for Robotic Manipulation.&quot; <i>CoRL 2026 Workshop (Oopsie)</i>.'
 paperurl: 'https://arxiv.org/abs/2607.13033'
 projecturl: 'https://dense-reward.github.io/'
+modelurl: 'https://huggingface.co/densereward/models'
+dataseturl: 'https://huggingface.co/datasets/densereward/DenseReward'
 ---
 
 Sparse success signals make it hard to tell how far a robot is from completing a task. DenseReward builds an automated simulation pipeline in Isaac Sim that decomposes manipulation into five phases and synthesizes failure trajectories through targeted perturbations. From 27k successful and failed trajectories with dense frame-level reward labels, we train a vision-language model that estimates fine-grained task progress from language instructions and temporal visual observations. Used as a reward for MPC and RL, DenseReward raises real-world success rates from 40% to 80% on cup stacking and from 30% to 70% on ball placement.
